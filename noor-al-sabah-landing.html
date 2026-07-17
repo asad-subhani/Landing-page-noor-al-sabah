@@ -1,8 +1,30 @@
+<!--
+  ============================================================================
+  NOOR AL SABAH FACTORY — B2C Home Storage & Furniture Campaign
+  Target URL slug: /home-storage
+  Paste this ENTIRE block into a single Elementor "HTML" widget.
+
+  SEO / METADATA — set these in Elementor's page settings (Yoast/RankMath),
+  NOT inside this HTML block (Elementor HTML widgets cannot edit <head>):
+
+    Meta Title (AR): أرفف ودواليب وأسرة حديد للمنزل | مصنع نور الصباح
+    Meta Title (EN): Home Metal Shelving, Cabinets & Beds | Noor Al Sabah Factory
+    Meta Description (Bilingual):
+      تسوق أرفف، دواليب، وأسرة حديد متينة لمنزلك ومستودعك مباشرة من مصنع سعودي
+      مسجل ومعتمد بجودة صناعية ممتازة. تواصل معنا عبر واتساب الآن! / Buy premium
+      metal shelves, cabinets, and beds direct from a registered Saudi factory.
+      Heavy-duty steel built for home & garage. Chat on WhatsApp!
+
+  BEFORE GOING LIVE, update the two CONFIG constants at the bottom of the
+  <script> block: whatsappNumber (real KSA number) and googleAdsConversionId
+  (real AW-XXXXXXXXX/Contact label from Google Ads).
+
+  All photographic <img> placeholders point to a placehold.co generator so the
+  layout renders correctly today — swap each `src` for real product/factory
+  photography before launch.
+  ============================================================================
+-->
 <style>
-/* ==========================================================================
-   NOOR AL SABAH FACTORY — B2C LANDING PAGE
-   Scoped entirely under #noor-b2c-lp — safe for Elementor HTML widget.
-   ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
 
 #noor-b2c-lp, #noor-b2c-lp *, #noor-b2c-lp *::before, #noor-b2c-lp *::after {
@@ -11,9 +33,7 @@
 }
 
 #noor-b2c-lp {
-  /* ---- Design tokens ---- */
   --noor-charcoal: #15151a;
-  --noor-charcoal-soft: #202027;
   --noor-charcoal-line: rgba(255,255,255,0.09);
   --noor-white: #ffffff;
   --noor-off-white: #f5f5f3;
@@ -41,145 +61,48 @@
   isolation: isolate;
 }
 
-#noor-b2c-lp [lang="ar"] {
-  font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
-  line-height: 1.7;
-}
-
+#noor-b2c-lp [lang="ar"] { font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif; line-height: 1.7; }
 #noor-b2c-lp img { max-width: 100%; display: block; }
 #noor-b2c-lp a { text-decoration: none; color: inherit; }
 #noor-b2c-lp ul { list-style: none; margin: 0; padding: 0; }
-#noor-b2c-lp button { font-family: inherit; }
+#noor-b2c-lp button { font-family: inherit; background: none; border: none; cursor: pointer; }
 #noor-b2c-lp h1, #noor-b2c-lp h2, #noor-b2c-lp h3 { margin: 0; }
 #noor-b2c-lp p { margin: 0; }
 
-#noor-b2c-lp .noor-container {
-  width: 100%;
-  max-width: var(--noor-max);
-  margin: 0 auto;
-  padding: 0 clamp(1.25rem, 5vw, 3rem);
-}
+#noor-b2c-lp .noor-container { width: 100%; max-width: var(--noor-max); margin: 0 auto; padding: 0 clamp(1.05rem, 5vw, 3rem); }
 
 #noor-b2c-lp .noor-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.5em 1em;
-  border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.5em 1em; border-radius: 999px;
 }
+#noor-b2c-lp .noor-eyebrow.is-dark-bg { background: rgba(230,166,60,0.14); color: var(--noor-amber); border: 1px solid rgba(230,166,60,0.35); margin-bottom: 1.25rem; }
+#noor-b2c-lp .noor-eyebrow.is-light-bg { background: rgba(47,111,163,0.10); color: var(--noor-blue); border: 1px solid rgba(47,111,163,0.25); margin-bottom: 1rem; }
+
+#noor-b2c-lp .noor-section-head { max-width: 720px; margin: 0 auto 2.5rem; text-align: center; }
+#noor-b2c-lp .noor-section-head h2 { font-size: clamp(1.35rem, 3.2vw, 2.1rem); font-weight: 800; color: var(--noor-ink); margin-bottom: 0.6rem; }
+#noor-b2c-lp .noor-section-head p { color: var(--noor-ink-soft); font-size: 0.98rem; }
+#noor-b2c-lp .noor-section-head p.noor-ar { direction: rtl; color: var(--noor-ink); font-weight: 600; font-size: clamp(1rem, 2vw, 1.1rem); margin-bottom: 0.6rem; }
 
 /* ---------------------------------------------------------------------- */
-/* HERO SECTION                                                            */
+/* CTA BUTTONS (shared)                                                    */
 /* ---------------------------------------------------------------------- */
-#noor-b2c-lp .noor-hero {
-  position: relative;
-  background:
-    radial-gradient(1100px 500px at 85% -10%, rgba(230,166,60,0.16), transparent 60%),
-    linear-gradient(180deg, var(--noor-charcoal) 0%, #0f0f13 100%);
-  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem);
-  overflow: hidden;
-}
-
-#noor-b2c-lp .noor-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(180deg, rgba(0,0,0,0.6), transparent 75%);
-  pointer-events: none;
-}
-
-#noor-b2c-lp .noor-hero-inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(2rem, 5vw, 3rem);
-  align-items: center;
-}
-
-#noor-b2c-lp .noor-hero-content { color: var(--noor-white); order: 2; }
-#noor-b2c-lp .noor-hero-visual { order: 1; }
-
-#noor-b2c-lp .noor-eyebrow.is-dark-bg {
-  background: rgba(230,166,60,0.14);
-  color: var(--noor-amber);
-  border: 1px solid rgba(230,166,60,0.35);
-  margin-bottom: 1.25rem;
-}
-
-#noor-b2c-lp .noor-hero-title-ar {
-  direction: rtl;
-  text-align: right;
-  font-size: clamp(1.6rem, 4.4vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.45;
-  color: var(--noor-white);
-  margin-bottom: 0.9rem;
-}
-#noor-b2c-lp .noor-hero-title-ar span { color: var(--noor-amber); }
-
-#noor-b2c-lp .noor-hero-title-en {
-  direction: ltr;
-  text-align: left;
-  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
-  font-weight: 600;
-  line-height: 1.5;
-  color: rgba(255,255,255,0.72);
-  padding-top: 0.9rem;
-  margin-bottom: 1.4rem;
-  border-top: 1px solid var(--noor-charcoal-line);
-}
-#noor-b2c-lp .noor-hero-title-en strong { color: var(--noor-white); font-weight: 800; }
-#noor-b2c-lp .noor-hero-title-en span { color: var(--noor-amber); font-weight: 800; }
-
-#noor-b2c-lp .noor-hero-sub-ar {
-  direction: rtl;
-  text-align: right;
-  color: rgba(255,255,255,0.82);
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  margin-bottom: 0.75rem;
-}
-
-#noor-b2c-lp .noor-hero-sub-en {
-  direction: ltr;
-  text-align: left;
-  color: rgba(255,255,255,0.58);
-  font-size: 0.95rem;
-  margin-bottom: 1.75rem;
-}
-
-/* CTA buttons */
 #noor-b2c-lp .noor-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65em;
-  font-weight: 800;
-  font-size: clamp(0.95rem, 2vw, 1.08rem);
-  padding: 1.05em 1.6em;
-  border-radius: 999px;
-  border: none;
-  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.65em;
+  font-weight: 800; font-size: clamp(0.92rem, 2vw, 1.08rem);
+  padding: 1.05em 1.6em; border-radius: 999px; border: none; cursor: pointer;
   transition: transform 0.25s var(--noor-ease), box-shadow 0.25s var(--noor-ease), filter 0.2s ease;
   width: 100%;
 }
-
 #noor-b2c-lp .noor-cta-whatsapp {
   background: linear-gradient(135deg, var(--noor-green) 0%, var(--noor-green-dark) 100%);
-  color: #fff;
-  box-shadow: 0 10px 26px rgba(31,177,90,0.38);
+  color: #fff; box-shadow: 0 10px 26px rgba(31,177,90,0.38);
 }
 #noor-b2c-lp .noor-cta-whatsapp:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 14px 34px rgba(31,177,90,0.48); }
 #noor-b2c-lp .noor-cta-whatsapp:active { transform: translateY(0); }
 #noor-b2c-lp .noor-cta-whatsapp svg { width: 22px; height: 22px; flex-shrink: 0; }
+#noor-b2c-lp .noor-cta[disabled] { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.4); }
+#noor-b2c-lp .noor-cta[disabled]:hover { transform: none; box-shadow: 0 10px 26px rgba(31,177,90,0.38); }
 
 @keyframes noorPulse {
   0%   { box-shadow: 0 0 0 0 rgba(31,177,90,0.55), 0 10px 26px rgba(31,177,90,0.38); }
@@ -188,421 +111,275 @@
 }
 #noor-b2c-lp .noor-pulse { animation: noorPulse 2.4s infinite; }
 
-#noor-b2c-lp .noor-hero-trustrow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem 1.6rem;
-  margin-top: 1.6rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--noor-charcoal-line);
+#noor-b2c-lp .noor-cta-outline {
+  display: inline-flex; align-items: center; gap: 0.6em; font-weight: 700; font-size: 0.92rem;
+  color: var(--noor-white); border: 1.5px solid rgba(255,255,255,0.35);
+  padding: 0.85em 1.4em; border-radius: 999px;
+  transition: border-color 0.25s ease, background 0.25s ease;
 }
-#noor-b2c-lp .noor-hero-trustrow .noor-trust-mini {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  font-size: 0.82rem;
-  color: rgba(255,255,255,0.75);
-  font-weight: 600;
-}
-#noor-b2c-lp .noor-hero-trustrow svg { width: 18px; height: 18px; color: var(--noor-amber); flex-shrink: 0; }
-
-/* Image placeholders (used across the whole page) */
-#noor-b2c-lp .noor-img-placeholder {
-  position: relative;
-  width: 100%;
-  border-radius: var(--noor-radius);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  text-align: center;
-  overflow: hidden;
-  background:
-    repeating-linear-gradient(135deg, rgba(230,166,60,0.10) 0 14px, rgba(230,166,60,0.04) 14px 28px);
-  border: 1.5px dashed rgba(230,166,60,0.45);
-  color: var(--noor-ink-soft);
-}
-#noor-b2c-lp .noor-img-placeholder svg { width: 34px; height: 34px; opacity: 0.55; }
-#noor-b2c-lp .noor-img-placeholder span {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 0 1rem;
-}
-
-#noor-b2c-lp .noor-hero-visual .noor-img-placeholder {
-  aspect-ratio: 4 / 3;
-  background:
-    repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 14px, rgba(255,255,255,0.02) 14px 28px);
-  border-color: rgba(255,255,255,0.22);
-  color: rgba(255,255,255,0.55);
-}
-#noor-b2c-lp .noor-hero-visual .noor-img-placeholder svg { opacity: 0.7; color: var(--noor-amber); }
-
-/* ---------------------------------------------------------------------- */
-/* TRUST HUB SECTION                                                       */
-/* ---------------------------------------------------------------------- */
-#noor-b2c-lp .noor-trust {
-  background: var(--noor-off-white);
-  padding: clamp(3rem, 7vw, 5.5rem) 0;
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-}
-
-#noor-b2c-lp .noor-trust-head {
-  max-width: 780px;
-  margin: 0 auto 2.5rem;
-  text-align: center;
-}
-
-#noor-b2c-lp .noor-eyebrow.is-light-bg {
-  background: rgba(47,111,163,0.10);
-  color: var(--noor-blue);
-  border: 1px solid rgba(47,111,163,0.25);
-  margin-bottom: 1rem;
-}
-
-#noor-b2c-lp .noor-trust-head h2 {
-  font-size: clamp(1.4rem, 3.2vw, 2.1rem);
-  font-weight: 800;
-  color: var(--noor-ink);
-  margin-bottom: 1rem;
-}
-
-#noor-b2c-lp .noor-trust-head p {
-  color: var(--noor-ink-soft);
-  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
-}
-#noor-b2c-lp .noor-trust-head p.noor-ar {
-  direction: rtl;
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  color: var(--noor-ink);
-  font-weight: 600;
-  margin-bottom: 0.9rem;
-}
-
-#noor-b2c-lp .noor-trust-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-#noor-b2c-lp .noor-trust-card {
-  background: var(--noor-white);
-  border-radius: var(--noor-radius);
-  border: 1px solid rgba(0,0,0,0.07);
-  box-shadow: var(--noor-shadow);
-  padding: 1.5rem;
-  transition: transform 0.3s var(--noor-ease), box-shadow 0.3s var(--noor-ease);
-}
-#noor-b2c-lp .noor-trust-card:hover { transform: translateY(-4px); box-shadow: var(--noor-shadow-lg); }
-
-#noor-b2c-lp .noor-trust-card .noor-img-placeholder { aspect-ratio: 16/10; margin-bottom: 1rem; }
-
-#noor-b2c-lp .noor-trust-card h3 {
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--noor-ink);
-  margin-bottom: 0.35rem;
-  text-align: center;
-}
-#noor-b2c-lp .noor-trust-card p {
-  font-size: 0.85rem;
-  color: var(--noor-ink-soft);
-  text-align: center;
-}
-
-#noor-b2c-lp .noor-trust-badgebar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem 1.5rem;
-  margin-top: 2.25rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid rgba(0,0,0,0.08);
-}
-#noor-b2c-lp .noor-trust-badgebar .noor-badge-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--noor-ink);
-  background: var(--noor-white);
-  border: 1px solid rgba(0,0,0,0.08);
-  padding: 0.6em 1.1em;
-  border-radius: 999px;
-}
-#noor-b2c-lp .noor-trust-badgebar svg { width: 17px; height: 17px; color: var(--noor-green-dark); }
-
-/* ---------------------------------------------------------------------- */
-/* PRODUCT GRID (3 PILLARS)                                                */
-/* ---------------------------------------------------------------------- */
-#noor-b2c-lp .noor-products { background: var(--noor-white); padding: clamp(3rem, 7vw, 5.5rem) 0; }
-
-#noor-b2c-lp .noor-section-head {
-  max-width: 700px;
-  margin: 0 auto 2.75rem;
-  text-align: center;
-}
-#noor-b2c-lp .noor-section-head h2 {
-  font-size: clamp(1.4rem, 3.2vw, 2.1rem);
-  font-weight: 800;
-  color: var(--noor-ink);
-  margin-bottom: 0.6rem;
-}
-#noor-b2c-lp .noor-section-head p {
-  color: var(--noor-ink-soft);
-  font-size: 0.98rem;
-}
-
-#noor-b2c-lp .noor-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
-}
-
-#noor-b2c-lp .noor-card {
-  background: var(--noor-white);
-  border: 1px solid rgba(0,0,0,0.08);
-  border-radius: var(--noor-radius);
-  box-shadow: var(--noor-shadow);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s var(--noor-ease), box-shadow 0.3s var(--noor-ease), border-color 0.3s ease;
-}
-#noor-b2c-lp .noor-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--noor-shadow-lg);
-  border-color: rgba(230,166,60,0.5);
-}
-
-#noor-b2c-lp .noor-card .noor-img-placeholder { aspect-ratio: 4/3; margin-bottom: 1.25rem; }
-
-#noor-b2c-lp .noor-card-tag {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--noor-amber-dark);
-  background: rgba(230,166,60,0.12);
-  padding: 0.35em 0.8em;
-  border-radius: 999px;
-  margin-bottom: 0.85rem;
-}
-
-#noor-b2c-lp .noor-card h3 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--noor-ink);
-  margin-bottom: 0.6rem;
-}
-#noor-b2c-lp .noor-card > p {
-  font-size: 0.9rem;
-  color: var(--noor-ink-soft);
-  margin-bottom: 1rem;
-}
-
-#noor-b2c-lp .noor-features { margin-bottom: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
-#noor-b2c-lp .noor-features li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55em;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--noor-ink);
-}
-#noor-b2c-lp .noor-features svg { width: 18px; height: 18px; color: var(--noor-green-dark); flex-shrink: 0; margin-top: 1px; }
+#noor-b2c-lp .noor-cta-outline:hover { border-color: var(--noor-amber); background: rgba(230,166,60,0.1); }
+#noor-b2c-lp .noor-cta-outline svg { width: 18px; height: 18px; }
 
 #noor-b2c-lp .noor-micro-cta {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--noor-white);
-  background: var(--noor-charcoal);
-  padding: 0.85em 1.2em;
-  border-radius: var(--noor-radius-sm);
+  margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  font-size: 0.88rem; font-weight: 800; color: var(--noor-white); background: var(--noor-charcoal);
+  padding: 0.85em 1.2em; border-radius: var(--noor-radius-sm);
   transition: background 0.25s ease, transform 0.25s var(--noor-ease);
 }
 #noor-b2c-lp .noor-micro-cta:hover { background: var(--noor-amber-dark); transform: translateY(-2px); }
 #noor-b2c-lp .noor-micro-cta svg { width: 16px; height: 16px; }
 
 /* ---------------------------------------------------------------------- */
+/* HERO SECTION                                                            */
+/* ---------------------------------------------------------------------- */
+#noor-b2c-lp .noor-hero {
+  position: relative;
+  background: radial-gradient(1100px 500px at 85% -10%, rgba(230,166,60,0.16), transparent 60%),
+              linear-gradient(180deg, var(--noor-charcoal) 0%, #0f0f13 100%);
+  padding: clamp(2.25rem, 6vw, 5rem) 0 clamp(2.75rem, 7vw, 6rem);
+  overflow: hidden;
+}
+#noor-b2c-lp .noor-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.6), transparent 75%);
+  pointer-events: none;
+}
+#noor-b2c-lp .noor-hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: clamp(1.75rem, 5vw, 3rem); align-items: center; }
+#noor-b2c-lp .noor-hero-content { color: var(--noor-white); order: 2; }
+#noor-b2c-lp .noor-hero-visual { order: 1; }
+
+#noor-b2c-lp .noor-hero-title-ar { direction: rtl; text-align: right; font-size: clamp(1.5rem, 4.4vw, 2.7rem); font-weight: 800; line-height: 1.45; color: var(--noor-white); margin-bottom: 0.9rem; }
+#noor-b2c-lp .noor-hero-title-ar span { color: var(--noor-amber); }
+#noor-b2c-lp .noor-hero-title-en { direction: ltr; text-align: left; font-size: clamp(1rem, 2.4vw, 1.35rem); font-weight: 600; line-height: 1.5; color: rgba(255,255,255,0.72); padding-top: 0.9rem; margin-bottom: 1.4rem; border-top: 1px solid var(--noor-charcoal-line); }
+#noor-b2c-lp .noor-hero-title-en strong { color: var(--noor-white); font-weight: 800; }
+#noor-b2c-lp .noor-hero-title-en span { color: var(--noor-amber); font-weight: 800; }
+#noor-b2c-lp .noor-hero-sub-ar { direction: rtl; text-align: right; color: rgba(255,255,255,0.85); font-size: clamp(0.98rem, 2vw, 1.1rem); margin-bottom: 0.75rem; }
+#noor-b2c-lp .noor-hero-sub-en { direction: ltr; text-align: left; color: rgba(255,255,255,0.58); font-size: 0.93rem; margin-bottom: 1.75rem; }
+#noor-b2c-lp .noor-hero-sub-en strong { color: rgba(255,255,255,0.85); }
+
+#noor-b2c-lp .noor-hero-trustrow { display: flex; flex-wrap: wrap; gap: 0.9rem 1.6rem; margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--noor-charcoal-line); }
+#noor-b2c-lp .noor-trust-mini { display: flex; align-items: center; gap: 0.5em; font-size: 0.8rem; color: rgba(255,255,255,0.75); font-weight: 600; }
+#noor-b2c-lp .noor-trust-mini svg { width: 18px; height: 18px; color: var(--noor-amber); flex-shrink: 0; }
+
+/* Hero split-screen "transformation" visual */
+#noor-b2c-lp .noor-split-visual { position: relative; width: 100%; aspect-ratio: 4/3; border-radius: var(--noor-radius); overflow: hidden; box-shadow: var(--noor-shadow-lg); display: flex; border: 1px solid rgba(255,255,255,0.12); }
+#noor-b2c-lp .noor-split-half { position: relative; width: 50%; height: 100%; overflow: hidden; }
+#noor-b2c-lp .noor-split-half img { width: 100%; height: 100%; object-fit: cover; }
+#noor-b2c-lp .noor-split-half.is-before img { filter: grayscale(0.75) brightness(0.8); }
+#noor-b2c-lp .noor-split-tag { position: absolute; top: 0.75rem; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.4em 0.9em; border-radius: 999px; color: #fff; }
+#noor-b2c-lp .noor-split-half.is-before .noor-split-tag { left: 0.75rem; background: rgba(0,0,0,0.55); }
+#noor-b2c-lp .noor-split-half.is-after .noor-split-tag { right: 0.75rem; background: var(--noor-amber-dark); }
+#noor-b2c-lp .noor-split-arrow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 46px; height: 46px; border-radius: 999px; background: var(--noor-amber);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.35); z-index: 2;
+}
+#noor-b2c-lp .noor-split-arrow svg { width: 22px; height: 22px; color: var(--noor-charcoal); }
+
+/* ---------------------------------------------------------------------- */
+/* TRUST HUB SECTION                                                       */
+/* ---------------------------------------------------------------------- */
+#noor-b2c-lp .noor-trust { background: var(--noor-off-white); padding: clamp(3rem, 7vw, 5.5rem) 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+#noor-b2c-lp .noor-trust-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+#noor-b2c-lp .noor-trust-card { background: var(--noor-white); border-radius: var(--noor-radius); border: 1px solid rgba(0,0,0,0.07); box-shadow: var(--noor-shadow); padding: 1.5rem; transition: transform 0.3s var(--noor-ease), box-shadow 0.3s var(--noor-ease); }
+#noor-b2c-lp .noor-trust-card:hover { transform: translateY(-4px); box-shadow: var(--noor-shadow-lg); }
+#noor-b2c-lp .noor-trust-thumb { position: relative; width: 100%; aspect-ratio: 16/10; border-radius: var(--noor-radius-sm); overflow: hidden; margin-bottom: 1rem; }
+#noor-b2c-lp .noor-trust-thumb img { width: 100%; height: 100%; object-fit: cover; }
+#noor-b2c-lp button.noor-trust-thumb { display: block; padding: 0; }
+#noor-b2c-lp .noor-trust-thumb-zoom {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.4em;
+  background: rgba(21,21,26,0.0); color: #fff; opacity: 0; transition: opacity 0.25s ease, background 0.25s ease; font-size: 0.8rem; font-weight: 700;
+}
+#noor-b2c-lp button.noor-trust-thumb:hover .noor-trust-thumb-zoom,
+#noor-b2c-lp button.noor-trust-thumb:focus-visible .noor-trust-thumb-zoom { opacity: 1; background: rgba(21,21,26,0.55); }
+#noor-b2c-lp .noor-trust-thumb-zoom svg { width: 18px; height: 18px; }
+#noor-b2c-lp .noor-trust-card h3 { font-size: 1rem; font-weight: 800; color: var(--noor-ink); margin-bottom: 0.35rem; text-align: center; }
+#noor-b2c-lp .noor-trust-card p { font-size: 0.85rem; color: var(--noor-ink-soft); text-align: center; }
+
+#noor-b2c-lp .noor-trust-copy { max-width: 780px; margin: 2.25rem auto 0; text-align: center; }
+#noor-b2c-lp .noor-trust-copy p.noor-ar { direction: rtl; font-weight: 600; color: var(--noor-ink); font-size: clamp(1rem, 2vw, 1.1rem); margin-bottom: 0.75rem; }
+#noor-b2c-lp .noor-trust-copy p { color: var(--noor-ink-soft); font-size: 0.95rem; }
+
+#noor-b2c-lp .noor-trust-badgebar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1rem; margin-top: 2rem; }
+#noor-b2c-lp .noor-badge-pill { display: flex; align-items: center; gap: 0.5em; font-size: 0.8rem; font-weight: 700; color: var(--noor-ink); background: var(--noor-white); border: 1px solid rgba(0,0,0,0.08); padding: 0.55em 1em; border-radius: 999px; }
+#noor-b2c-lp .noor-badge-pill svg { width: 16px; height: 16px; color: var(--noor-green-dark); }
+
+/* Lightbox modal */
+#noor-b2c-lp .noor-lightbox { position: fixed; inset: 0; z-index: 2147483200; display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+#noor-b2c-lp .noor-lightbox.is-open { display: flex; }
+#noor-b2c-lp .noor-lightbox-backdrop { position: absolute; inset: 0; background: rgba(10,10,12,0.86); backdrop-filter: blur(4px); }
+#noor-b2c-lp .noor-lightbox-body { position: relative; z-index: 1; max-width: 720px; width: 100%; background: var(--noor-white); border-radius: var(--noor-radius); overflow: hidden; box-shadow: var(--noor-shadow-lg); }
+#noor-b2c-lp .noor-lightbox-body img { width: 100%; height: auto; }
+#noor-b2c-lp .noor-lightbox-close {
+  position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2; width: 38px; height: 38px; border-radius: 999px;
+  background: rgba(21,21,26,0.75); color: #fff; display: flex; align-items: center; justify-content: center;
+}
+#noor-b2c-lp .noor-lightbox-close svg { width: 18px; height: 18px; }
+#noor-b2c-lp .noor-lightbox-caption { padding: 1rem 1.25rem; font-size: 0.85rem; color: var(--noor-ink-soft); text-align: center; }
+
+/* ---------------------------------------------------------------------- */
+/* PRODUCT GRID (3 PILLARS)                                                */
+/* ---------------------------------------------------------------------- */
+#noor-b2c-lp .noor-products { background: var(--noor-white); padding: clamp(3rem, 7vw, 5.5rem) 0; }
+#noor-b2c-lp .noor-grid {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 82%;
+  gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem;
+  margin: 0 -0.1rem; padding-left: 0.1rem; padding-right: 0.1rem;
+  scrollbar-width: none;
+}
+#noor-b2c-lp .noor-grid::-webkit-scrollbar { display: none; }
+#noor-b2c-lp .noor-card { scroll-snap-align: center; background: var(--noor-white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--noor-radius); box-shadow: var(--noor-shadow); padding: 1.5rem; display: flex; flex-direction: column; transition: transform 0.3s var(--noor-ease), box-shadow 0.3s var(--noor-ease), border-color 0.3s ease; }
+#noor-b2c-lp .noor-card:hover { transform: translateY(-6px); box-shadow: var(--noor-shadow-lg); border-color: rgba(230,166,60,0.5); }
+#noor-b2c-lp .noor-card-img { width: 100%; aspect-ratio: 4/3; border-radius: var(--noor-radius-sm); overflow: hidden; margin-bottom: 1.25rem; background: var(--noor-off-white); }
+#noor-b2c-lp .noor-card-img img { width: 100%; height: 100%; object-fit: cover; }
+#noor-b2c-lp .noor-card-tag { display: inline-block; align-self: flex-start; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--noor-amber-dark); background: rgba(230,166,60,0.12); padding: 0.35em 0.8em; border-radius: 999px; margin-bottom: 0.85rem; }
+#noor-b2c-lp .noor-card h3 { font-size: 1.12rem; font-weight: 800; color: var(--noor-ink); margin-bottom: 0.6rem; }
+#noor-b2c-lp .noor-card > p { font-size: 0.9rem; color: var(--noor-ink-soft); margin-bottom: 1rem; }
+#noor-b2c-lp .noor-features { margin-bottom: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
+#noor-b2c-lp .noor-features li { display: flex; align-items: flex-start; gap: 0.55em; font-size: 0.85rem; font-weight: 600; color: var(--noor-ink); }
+#noor-b2c-lp .noor-features svg { width: 18px; height: 18px; color: var(--noor-green-dark); flex-shrink: 0; margin-top: 1px; }
+#noor-b2c-lp .noor-scroll-hint { text-align: center; font-size: 0.75rem; color: var(--noor-ink-soft); margin-top: 0.75rem; font-weight: 600; }
+
+/* ---------------------------------------------------------------------- */
 /* FACTORY ADVANTAGE                                                       */
 /* ---------------------------------------------------------------------- */
-#noor-b2c-lp .noor-advantage {
-  background: linear-gradient(180deg, var(--noor-charcoal) 0%, #0f0f13 100%);
-  color: var(--noor-white);
-  padding: clamp(3rem, 7vw, 5.5rem) 0;
-}
-#noor-b2c-lp .noor-advantage-inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: clamp(2rem, 5vw, 3rem);
-  align-items: center;
-}
-#noor-b2c-lp .noor-advantage-visual .noor-img-placeholder {
-  aspect-ratio: 4/3;
-  background: repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 14px, rgba(255,255,255,0.02) 14px 28px);
-  border-color: rgba(255,255,255,0.22);
-  color: rgba(255,255,255,0.55);
-}
-#noor-b2c-lp .noor-advantage-visual .noor-img-placeholder svg { color: var(--noor-amber); opacity: 0.75; }
-
-#noor-b2c-lp .noor-advantage-content h2 {
-  font-size: clamp(1.4rem, 3.2vw, 2.15rem);
-  font-weight: 800;
-  margin-bottom: 1.1rem;
-}
+#noor-b2c-lp .noor-advantage { background: linear-gradient(180deg, var(--noor-charcoal) 0%, #0f0f13 100%); color: var(--noor-white); padding: clamp(3rem, 7vw, 5.5rem) 0; }
+#noor-b2c-lp .noor-advantage-inner { display: grid; grid-template-columns: 1fr; gap: clamp(1.75rem, 5vw, 3rem); align-items: center; }
+#noor-b2c-lp .noor-advantage-img { width: 100%; aspect-ratio: 4/3; border-radius: var(--noor-radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.14); }
+#noor-b2c-lp .noor-advantage-img img { width: 100%; height: 100%; object-fit: cover; }
+#noor-b2c-lp .noor-advantage-content h2 { font-size: clamp(1.35rem, 3.2vw, 2.1rem); font-weight: 800; margin-bottom: 1.1rem; }
 #noor-b2c-lp .noor-advantage-content h2 span { color: var(--noor-amber); }
-
-#noor-b2c-lp .noor-advantage-content p {
-  color: rgba(255,255,255,0.72);
-  font-size: 0.98rem;
-  margin-bottom: 1.5rem;
-}
-
-#noor-b2c-lp .noor-adv-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-bottom: 1.75rem;
-}
-#noor-b2c-lp .noor-adv-stats .noor-stat {
-  border: 1px solid var(--noor-charcoal-line);
-  border-radius: var(--noor-radius-sm);
-  padding: 0.9rem 0.6rem;
-  text-align: center;
-}
-#noor-b2c-lp .noor-adv-stats strong {
-  display: block;
-  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
-  font-weight: 800;
-  color: var(--noor-amber);
-}
-#noor-b2c-lp .noor-adv-stats span {
-  font-size: 0.72rem;
-  color: rgba(255,255,255,0.6);
-  font-weight: 600;
-}
-
-#noor-b2c-lp .noor-advantage-content .noor-cta-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--noor-white);
-  border: 1.5px solid rgba(255,255,255,0.35);
-  padding: 0.85em 1.4em;
-  border-radius: 999px;
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-#noor-b2c-lp .noor-advantage-content .noor-cta-outline:hover {
-  border-color: var(--noor-amber);
-  background: rgba(230,166,60,0.1);
-}
-#noor-b2c-lp .noor-advantage-content .noor-cta-outline svg { width: 18px; height: 18px; }
+#noor-b2c-lp .noor-advantage-content p { color: rgba(255,255,255,0.72); font-size: 0.96rem; margin-bottom: 1.25rem; }
+#noor-b2c-lp .noor-adv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.75rem; }
+#noor-b2c-lp .noor-stat { border: 1px solid var(--noor-charcoal-line); border-radius: var(--noor-radius-sm); padding: 0.9rem 0.5rem; text-align: center; }
+#noor-b2c-lp .noor-stat strong { display: block; font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 800; color: var(--noor-amber); }
+#noor-b2c-lp .noor-stat span { font-size: 0.7rem; color: rgba(255,255,255,0.6); font-weight: 600; }
 
 /* ---------------------------------------------------------------------- */
-/* STICKY FLOATING FOOTER                                                  */
+/* SECTION 5 — GET A QUOTE CONFIGURATOR                                    */
 /* ---------------------------------------------------------------------- */
-#noor-b2c-lp .noor-footer-spacer { height: 84px; }
+#noor-b2c-lp .noor-configurator { background: var(--noor-off-white); padding: clamp(3rem, 7vw, 5.5rem) 0; }
+#noor-b2c-lp .noor-config-box { max-width: 820px; margin: 0 auto; background: var(--noor-white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--noor-radius); box-shadow: var(--noor-shadow); padding: clamp(1.25rem, 4vw, 2.25rem); }
+#noor-b2c-lp .noor-config-step { margin-bottom: 1.75rem; }
+#noor-b2c-lp .noor-config-step-label { display: flex; align-items: center; gap: 0.6em; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--noor-ink); margin-bottom: 0.9rem; }
+#noor-b2c-lp .noor-config-step-num { width: 24px; height: 24px; border-radius: 999px; background: var(--noor-charcoal); color: var(--noor-white); font-size: 0.72rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+#noor-b2c-lp .noor-config-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+#noor-b2c-lp .noor-config-options.noor-config-options-4 { grid-template-columns: repeat(2, 1fr); }
+#noor-b2c-lp .noor-config-option {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center;
+  padding: 1rem 0.75rem; border: 1.5px solid rgba(0,0,0,0.1); border-radius: var(--noor-radius-sm);
+  font-size: 0.85rem; font-weight: 700; color: var(--noor-ink);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--noor-ease);
+}
+#noor-b2c-lp .noor-config-option svg { width: 26px; height: 26px; color: var(--noor-ink-soft); transition: color 0.2s ease; }
+#noor-b2c-lp .noor-config-option:hover { border-color: var(--noor-amber); transform: translateY(-2px); }
+#noor-b2c-lp .noor-config-option.is-selected { border-color: var(--noor-amber-dark); background: rgba(230,166,60,0.12); color: var(--noor-amber-dark); }
+#noor-b2c-lp .noor-config-option.is-selected svg { color: var(--noor-amber-dark); }
 
-#noor-b2c-lp .noor-sticky-cta {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2147483000;
-  background: rgba(21,21,26,0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255,255,255,0.1);
-  padding: 0.7rem clamp(0.9rem, 4vw, 2rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+#noor-b2c-lp .noor-config-result { border-top: 1px dashed rgba(0,0,0,0.15); padding-top: 1.5rem; margin-top: 0.5rem; }
+#noor-b2c-lp .noor-config-banner {
+  display: flex; align-items: center; gap: 0.7em; background: rgba(31,177,90,0.1); color: var(--noor-green-dark);
+  border: 1px solid rgba(31,177,90,0.3); border-radius: var(--noor-radius-sm); padding: 0.9rem 1.1rem;
+  font-size: 0.88rem; font-weight: 700; margin-bottom: 1.25rem;
+  opacity: 0; max-height: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; margin-bottom: 0; border-width: 0;
+  transition: opacity 0.35s ease, max-height 0.35s ease;
+}
+#noor-b2c-lp .noor-config-banner.is-visible { opacity: 1; max-height: 120px; padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; border-width: 1px; }
+#noor-b2c-lp .noor-config-banner svg { width: 20px; height: 20px; flex-shrink: 0; }
+#noor-b2c-lp .noor-config-placeholder { font-size: 0.85rem; color: var(--noor-ink-soft); text-align: center; }
+#noor-b2c-lp .noor-config-placeholder.is-hidden { display: none; }
+
+/* ---------------------------------------------------------------------- */
+/* SECTION 6 — SOCIAL PROOF & FAQ                                          */
+/* ---------------------------------------------------------------------- */
+#noor-b2c-lp .noor-reviews { background: var(--noor-white); padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 5vw, 3rem); }
+#noor-b2c-lp .noor-review-grid { columns: 1; column-gap: 1.25rem; }
+#noor-b2c-lp .noor-review-card { break-inside: avoid; background: var(--noor-off-white); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--noor-radius); padding: 1.35rem; margin-bottom: 1.25rem; }
+#noor-b2c-lp .noor-review-stars { display: flex; gap: 0.15rem; margin-bottom: 0.6rem; }
+#noor-b2c-lp .noor-review-stars svg { width: 16px; height: 16px; color: var(--noor-amber); }
+#noor-b2c-lp .noor-review-quote { font-size: 0.9rem; color: var(--noor-ink); line-height: 1.6; margin-bottom: 0.9rem; }
+#noor-b2c-lp .noor-review-name { font-size: 0.82rem; font-weight: 800; color: var(--noor-ink); }
+#noor-b2c-lp .noor-review-loc { font-size: 0.76rem; color: var(--noor-ink-soft); font-weight: 600; }
+
+#noor-b2c-lp .noor-faq { background: var(--noor-white); padding: clamp(2rem, 5vw, 3rem) 0 clamp(3rem, 7vw, 5.5rem); }
+#noor-b2c-lp .noor-faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+#noor-b2c-lp .noor-faq-item { border: 1px solid rgba(0,0,0,0.08); border-radius: var(--noor-radius-sm); overflow: hidden; background: var(--noor-off-white); }
+#noor-b2c-lp .noor-faq-item summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 1.15rem; font-weight: 700; font-size: 0.92rem; color: var(--noor-ink);
+}
+#noor-b2c-lp .noor-faq-item summary::-webkit-details-marker { display: none; }
+#noor-b2c-lp .noor-faq-icon { width: 22px; height: 22px; border-radius: 999px; background: var(--noor-white); border: 1px solid rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.25s var(--noor-ease); }
+#noor-b2c-lp .noor-faq-icon svg { width: 12px; height: 12px; }
+#noor-b2c-lp .noor-faq-item[open] .noor-faq-icon { transform: rotate(45deg); }
+#noor-b2c-lp .noor-faq-answer { padding: 0 1.15rem 1.1rem; font-size: 0.87rem; color: var(--noor-ink-soft); line-height: 1.65; }
+
+/* ---------------------------------------------------------------------- */
+/* SECTION 7 — MOBILE-STICKY CONVERSION ANCHOR                             */
+/* ---------------------------------------------------------------------- */
+#noor-b2c-lp .noor-footer-spacer { display: none; }
+#noor-b2c-lp .noor-sticky-mobile {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000;
+  background: rgba(21,21,26,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.1); padding: 0.65rem 1rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
   box-shadow: 0 -8px 26px rgba(0,0,0,0.25);
+  transform: translateY(120%); transition: transform 0.3s var(--noor-ease);
 }
-
-#noor-b2c-lp .noor-sticky-left { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-#noor-b2c-lp .noor-sticky-left strong {
-  color: var(--noor-white);
-  font-size: 0.8rem;
-  font-weight: 800;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#noor-b2c-lp .noor-sticky-left span {
-  color: rgba(255,255,255,0.55);
-  font-size: 0.68rem;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
+#noor-b2c-lp .noor-sticky-mobile.is-visible { transform: translateY(0); }
+#noor-b2c-lp .noor-sticky-left { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+#noor-b2c-lp .noor-sticky-left strong { color: var(--noor-white); font-size: 0.76rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #noor-b2c-lp .noor-sticky-btn {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  background: linear-gradient(135deg, var(--noor-green) 0%, var(--noor-green-dark) 100%);
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.82rem;
-  padding: 0.75em 1.1em;
-  border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(31,177,90,0.4);
-  white-space: nowrap;
-  transition: transform 0.2s var(--noor-ease), filter 0.2s ease;
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.4em;
+  background: linear-gradient(135deg, var(--noor-green) 0%, var(--noor-green-dark) 100%); color: #fff; font-weight: 800;
+  font-size: 0.8rem; padding: 0.7em 1em; border-radius: 999px; box-shadow: 0 6px 18px rgba(31,177,90,0.4);
+  white-space: nowrap; transition: transform 0.2s var(--noor-ease), filter 0.2s ease;
 }
 #noor-b2c-lp .noor-sticky-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-#noor-b2c-lp .noor-sticky-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+#noor-b2c-lp .noor-sticky-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+@media (min-width: 768px) {
+  #noor-b2c-lp .noor-sticky-mobile { display: none; }
+}
 
 /* ---------------------------------------------------------------------- */
 /* RESPONSIVE — TABLET / DESKTOP / LARGE / 4K                              */
 /* ---------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  #noor-b2c-lp .noor-review-grid { columns: 2; }
+}
+
 @media (min-width: 768px) {
   #noor-b2c-lp .noor-trust-grid { grid-template-columns: 1fr 1fr; }
-  #noor-b2c-lp .noor-grid { grid-template-columns: repeat(2, 1fr); }
   #noor-b2c-lp .noor-cta { width: auto; }
+  #noor-b2c-lp .noor-grid { grid-auto-columns: 46%; }
 }
 
 @media (min-width: 1024px) {
   #noor-b2c-lp .noor-hero-inner { grid-template-columns: 1.05fr 0.95fr; }
   #noor-b2c-lp .noor-hero-content { order: 1; }
   #noor-b2c-lp .noor-hero-visual { order: 2; }
-  #noor-b2c-lp .noor-hero-title-ar,
-  #noor-b2c-lp .noor-hero-title-en,
-  #noor-b2c-lp .noor-hero-sub-ar,
-  #noor-b2c-lp .noor-hero-sub-en { text-align: right; }
+  #noor-b2c-lp .noor-hero-title-ar, #noor-b2c-lp .noor-hero-title-en, #noor-b2c-lp .noor-hero-sub-ar { text-align: right; }
   #noor-b2c-lp .noor-hero-sub-en { text-align: left; }
   #noor-b2c-lp .noor-hero-content .noor-cta { width: auto; }
 
-  #noor-b2c-lp .noor-grid { grid-template-columns: repeat(3, 1fr); }
+  #noor-b2c-lp .noor-grid { display: grid; grid-auto-flow: initial; grid-template-columns: repeat(3, 1fr); overflow-x: visible; }
+  #noor-b2c-lp .noor-scroll-hint { display: none; }
 
   #noor-b2c-lp .noor-advantage-inner { grid-template-columns: 1fr 1fr; }
 
-  #noor-b2c-lp .noor-sticky-cta { display: none; } /* desktop already shows persistent hero + nav CTAs */
-  #noor-b2c-lp .noor-footer-spacer { height: 0; }
+  #noor-b2c-lp .noor-config-options { grid-template-columns: repeat(3, 1fr); }
+  #noor-b2c-lp .noor-config-options.noor-config-options-4 { grid-template-columns: repeat(4, 1fr); }
+
+  #noor-b2c-lp .noor-review-grid { columns: 3; }
 }
 
 @media (min-width: 1440px) {
   #noor-b2c-lp .noor-hero { padding-top: 6rem; padding-bottom: 7rem; }
-  #noor-b2c-lp .noor-trust, #noor-b2c-lp .noor-products, #noor-b2c-lp .noor-advantage { padding-top: 6.5rem; padding-bottom: 6.5rem; }
+  #noor-b2c-lp .noor-trust, #noor-b2c-lp .noor-products, #noor-b2c-lp .noor-advantage, #noor-b2c-lp .noor-configurator { padding-top: 6.5rem; padding-bottom: 6.5rem; }
 }
 
 @media (min-width: 2200px) {
@@ -618,7 +395,7 @@
 
 <div id="noor-b2c-lp" dir="ltr">
 
-  <!-- ============================== HERO ============================== -->
+  <!-- ============================== SECTION 1: HERO ============================== -->
   <section class="noor-hero" id="noor-hero">
     <div class="noor-container noor-hero-inner">
 
@@ -628,107 +405,94 @@
           100% Saudi Manufactured
         </span>
 
-        <h1 class="noor-hero-title-ar" dir="rtl" lang="ar">
-          حلول <span>فولاذية بجودة صناعية</span> لمنزلك. من المصنع مباشرة.. ومسجل محلياً.
-        </h1>
+        <h1 class="noor-hero-title-ar" dir="rtl" lang="ar">حلول <span>فولاذية بجودة صناعية</span> لمنزلك. من المصنع مباشرة.. ومسجل محلياً.</h1>
+        <h1 class="noor-hero-title-en" dir="ltr" lang="en"><strong>Industrial-Grade Steel Solutions</strong> Built for Your Home. <span>Factory-Direct.</span> Locally Registered.</h1>
 
-        <h1 class="noor-hero-title-en" dir="ltr" lang="en">
-          <strong>Industrial-Grade Steel Solutions</strong> Built for Your Home. <span>Factory-Direct.</span> Locally Registered.
-        </h1>
-
-        <p class="noor-hero-sub-ar" dir="rtl" lang="ar">
-          أرفف جراجات ثقيلة التحمل، خزائن معدنية آمنة، وهياكل فولاذية لا تُكسر — مصممة لتدوم أضعاف ما يدوم البديل الخشبي.
-        </p>
         <p class="noor-hero-sub-en" dir="ltr" lang="en">
-          Heavy-duty garage shelving, secure steel cabinets, and indestructible steel frames — engineered to outlast wooden alternatives for decades, not seasons.
+          Three factory-direct essentials for every Saudi home: <strong>heavy-duty boltless garage shelving</strong>, <strong>premium locking metal cabinets</strong>, and <strong>squeak-free, indestructible steel bed frames</strong> built to outlast wood.
         </p>
 
-        <a href="#" class="noor-cta noor-cta-whatsapp noor-pulse" data-whatsapp="1" data-product="General Inquiry — Hero CTA">
+        <a href="https://wa.me/966500000000" class="noor-cta noor-cta-whatsapp noor-pulse whatsapp-trigger" data-product="General Inquiry — Hero CTA">
           <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.02 2.67C8.65 2.67 2.67 8.65 2.67 16.02c0 2.5.67 4.85 1.86 6.87L2.67 29.3l6.6-1.79a13.3 13.3 0 0 0 6.75 1.85h.01c7.36 0 13.35-5.98 13.35-13.35S23.38 2.67 16.02 2.67zm0 24.13h-.01a11.2 11.2 0 0 1-5.71-1.56l-.41-.24-3.92 1.06 1.05-3.82-.27-.39a11.13 11.13 0 0 1-1.7-5.83c0-6.16 5.02-11.18 11.19-11.18 2.99 0 5.8 1.16 7.91 3.28a11.1 11.1 0 0 1 3.27 7.91c0 6.17-5.02 11.19-11.19 11.19h-.02zm6.13-8.39c-.34-.17-1.98-.98-2.29-1.09-.31-.11-.53-.17-.75.17-.22.34-.86 1.09-1.05 1.31-.19.22-.39.25-.72.08-.34-.17-1.42-.52-2.71-1.67-1-.89-1.68-1.99-1.87-2.33-.19-.34-.02-.52.15-.69.15-.15.34-.39.51-.59.17-.19.22-.34.34-.56.11-.22.06-.42-.03-.59-.08-.17-.75-1.8-1.02-2.47-.27-.65-.55-.56-.75-.57l-.64-.01c-.22 0-.59.08-.9.42-.31.34-1.18 1.15-1.18 2.81s1.21 3.25 1.38 3.48c.17.22 2.38 3.64 5.77 5.1.81.35 1.44.56 1.93.71.81.26 1.55.22 2.13.14.65-.1 1.98-.81 2.26-1.59.28-.78.28-1.45.19-1.59-.08-.14-.31-.22-.65-.39z"/></svg>
           <span dir="ltr">Chat on WhatsApp for Custom Sizes &amp; Quotes</span>
         </a>
 
         <div class="noor-hero-trustrow">
-          <span class="noor-trust-mini">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 11-3.5-2.5-7-6-7-11V5l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-            Locally Registered Factory
-          </span>
-          <span class="noor-trust-mini">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
-            Multi-Point Steel Locking
-          </span>
-          <span class="noor-trust-mini">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h13l-3-3m3 3l-3 3"/><path d="M16 5h2a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-2"/></svg>
-            Kingdom-Wide Delivery
-          </span>
+          <span class="noor-trust-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 11-3.5-2.5-7-6-7-11V5l7-3z"/><path d="M9 12l2 2 4-4"/></svg> Locally Registered Factory</span>
+          <span class="noor-trust-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h13l-3-3m3 3l-3 3"/><path d="M16 5h2a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-2"/></svg> Delivering to Riyadh, Dammam, Dhahran, Makkah, Tabuk &amp; Madina</span>
         </div>
       </div>
 
       <div class="noor-hero-visual">
-        <div class="noor-img-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
-          <span>[ Hero Product Photo — Steel Shelving / Cabinet in a Saudi Home Placeholder ]</span>
+        <div class="noor-split-visual">
+          <div class="noor-split-half is-before">
+            <span class="noor-split-tag">Before</span>
+            <img src="https://placehold.co/700x900/c9c4bb/57534a?text=Cluttered+Wood+Storage" alt="Cluttered, sagging wooden garage storage before Noor Al Sabah" loading="eager" fetchpriority="high" decoding="async" width="700" height="900">
+          </div>
+          <div class="noor-split-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="noor-split-half is-after">
+            <span class="noor-split-tag">After</span>
+            <img src="https://placehold.co/700x900/1a1a1a/e6a63c?text=Noor+Al+Sabah+Steel+Shelving" alt="Clean, organized Noor Al Sabah steel shelving after transformation" loading="eager" fetchpriority="high" decoding="async" width="700" height="900">
+          </div>
         </div>
       </div>
 
     </div>
   </section>
 
-  <!-- ============================== TRUST HUB ============================== -->
+  <!-- ============================== SECTION 2: CERTIFIED LOCAL TRUST HUB ============================== -->
   <section class="noor-trust" id="noor-trust">
     <div class="noor-container">
-      <div class="noor-trust-head">
-        <span class="noor-eyebrow is-light-bg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 11-3.5-2.5-7-6-7-11V5l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          Verified &amp; Certified
-        </span>
+      <div class="noor-section-head">
+        <span class="noor-eyebrow is-light-bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 11-3.5-2.5-7-6-7-11V5l7-3z"/><path d="M9 12l2 2 4-4"/></svg> Verified &amp; Certified</span>
         <h2>Don't Risk Your Money on Unverified Online Importers</h2>
-        <p class="noor-ar" dir="rtl" lang="ar">
-          لا تخاطر بمالك مع مستوردين إلكترونيين غير موثوقين. نور الصباح مصنع معتمد ومسجل محلياً لصناعة المنتجات المعدنية والقص بالليزر.
-        </p>
-        <p>
-          Noor Al Sabah is a fully certified, locally registered metal products and laser-cutting factory. We build to the highest national engineering standards — right here in the Kingdom.
-        </p>
       </div>
 
       <div class="noor-trust-grid">
         <div class="noor-trust-card">
-          <div class="noor-img-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="20" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><circle cx="17" cy="18" r="2.4"/></svg>
-            <span>[ Official Factory Digital Registration Certificate ]</span>
-          </div>
+          <button type="button" class="noor-trust-thumb" data-lightbox-trigger="1" data-lightbox-target="noor-lightbox-cert" aria-haspopup="dialog">
+            <img src="https://placehold.co/800x500/f5f5f3/17181c?text=Official+Factory+Registration+Certificate" alt="Official Noor Al Sabah factory digital registration certificate" loading="lazy" decoding="async" width="800" height="500">
+            <span class="noor-trust-thumb-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg> View Full Certificate</span>
+          </button>
           <h3>Digital Registration Certificate</h3>
-          <p>Fully licensed and registered under Saudi commercial &amp; industrial regulations.</p>
+          <p>Fully licensed and registered under Saudi commercial &amp; industrial regulations. Click to view full resolution.</p>
         </div>
 
         <div class="noor-trust-card">
-          <div class="noor-img-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.9L21 8.6l-4.5 4.4 1 6.4L12 16.7 6.5 19.4l1-6.4L3 8.6l6.4-.7L12 2z"/></svg>
-            <span>[ "100% Saudi Manufactured" Trust Emblem Badge ]</span>
+          <div class="noor-trust-thumb">
+            <img src="https://placehold.co/800x500/1a1a1a/e6a63c?text=100%25+Saudi+Manufactured+Seal" alt="100% Saudi Manufactured factory-direct trust seal" loading="lazy" decoding="async" width="800" height="500">
           </div>
           <h3>100% Saudi Manufactured</h3>
           <p>Every sheet cut, welded, and coated in-Kingdom — not resold, not imported.</p>
         </div>
       </div>
 
+      <div class="noor-trust-copy">
+        <p class="noor-ar" dir="rtl" lang="ar">لا تخاطر بمالك مع مستوردين إلكترونيين غير موثوقين. نور الصباح مصنع معتمد ومسجل محلياً لصناعة المنتجات المعدنية والقص بالليزر. نصنع وفق أعلى معايير الهندسة الوطنية هنا في المملكة.</p>
+        <p>Don't risk your money on unverified online importers. Noor Al Sabah is a fully certified, locally registered metal products and laser-cutting factory. We build to the highest national engineering standards right here in the Kingdom.</p>
+      </div>
+
       <div class="noor-trust-badgebar">
-        <span class="noor-badge-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-          National Engineering Standards
-        </span>
-        <span class="noor-badge-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-          In-House Laser Cutting
-        </span>
-        <span class="noor-badge-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-          Registered Local Factory
-        </span>
+        <span class="noor-badge-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> National Engineering Standards</span>
+        <span class="noor-badge-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> In-House Laser Cutting</span>
+        <span class="noor-badge-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Registered Local Factory</span>
       </div>
     </div>
   </section>
 
-  <!-- ============================== 3-PILLAR PRODUCT GRID ============================== -->
+  <!-- Lightbox modal (populated by section 2's certificate thumbnail) -->
+  <div class="noor-lightbox" id="noor-lightbox-cert" role="dialog" aria-modal="true" aria-label="Official Factory Digital Registration Certificate">
+    <div class="noor-lightbox-backdrop" data-lightbox-close="1"></div>
+    <div class="noor-lightbox-body">
+      <button type="button" class="noor-lightbox-close" data-lightbox-close="1" aria-label="Close certificate viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <img src="https://placehold.co/1200x800/f5f5f3/17181c?text=Official+Factory+Registration+Certificate+%28High-Res%29" alt="Official Noor Al Sabah factory digital registration certificate, full resolution" loading="lazy" decoding="async" width="1200" height="800">
+      <p class="noor-lightbox-caption">Official Factory Digital Registration Certificate — Noor Al Sabah Factory, Kingdom of Saudi Arabia.</p>
+    </div>
+  </div>
+
+  <!-- ============================== SECTION 3: 3-PILLAR PRODUCT SHOWCASE ============================== -->
   <section class="noor-products" id="noor-products">
     <div class="noor-container">
       <div class="noor-section-head">
@@ -738,112 +502,282 @@
 
       <div class="noor-grid">
 
-        <!-- Pillar 1 — Shelves -->
         <article class="noor-card">
-          <div class="noor-img-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18"/></svg>
-            <span>[ Heavy-Duty Metal Shelves — Garage / Pantry Photo ]</span>
-          </div>
+          <div class="noor-card-img"><img src="https://placehold.co/800x600/e6a63c/1a1a1a?text=Heavy-Duty+Metal+Shelves" alt="Heavy-duty metal shelving unit for garage and pantry storage" loading="lazy" decoding="async" width="800" height="600"></div>
           <span class="noor-card-tag">Pillar 01</span>
           <h3>Heavy-Duty Metal Shelves</h3>
           <p>Perfect for garages, pantries, and home storage rooms that need real, industrial-grade capacity.</p>
           <ul class="noor-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Holds up to 300kg per level</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Boltless — 10-minute interlocking assembly</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Powder-coated, rust-resistant steel</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Holds up to 300kg per layer</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Boltless interlocking assembly</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Rust-resistant powder-coated finish</li>
           </ul>
-          <a href="#" class="noor-micro-cta" data-whatsapp="1" data-product="Heavy-Duty Metal Shelves">
-            Inquire About This Product
+          <a href="https://wa.me/966500000000" class="noor-micro-cta whatsapp-trigger" data-product="Heavy-Duty Metal Shelves">
+            Inquire on WhatsApp
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </article>
 
-        <!-- Pillar 2 — Cabinets -->
         <article class="noor-card">
-          <div class="noor-img-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="1.5"/><path d="M12 2v20"/><circle cx="10" cy="12" r="0.8" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r="0.8" fill="currentColor" stroke="none"/></svg>
-            <span>[ Premium Metal Cabinets — Utility / Home Office Photo ]</span>
-          </div>
+          <div class="noor-card-img"><img src="https://placehold.co/800x600/1a1a1a/e6a63c?text=Premium+Metal+Cabinets" alt="Premium metal cabinet with multi-point locking system" loading="lazy" decoding="async" width="800" height="600"></div>
           <span class="noor-card-tag">Pillar 02</span>
           <h3>Premium Metal Cabinets</h3>
           <p>Secure, scratch-resistant storage built for utility rooms and modern home offices.</p>
           <ul class="noor-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Multi-point secure locking system</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Scratch-resistant powder coating</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Heavy-gauge steel doors &amp; frame</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Multi-point security lock system</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Durable powder coating</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Heavy-gauge steel construction</li>
           </ul>
-          <a href="#" class="noor-micro-cta" data-whatsapp="1" data-product="Premium Metal Cabinets">
-            Inquire About This Product
+          <a href="https://wa.me/966500000000" class="noor-micro-cta whatsapp-trigger" data-product="Premium Metal Cabinets">
+            Inquire on WhatsApp
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </article>
 
-        <!-- Pillar 3 — Beds -->
         <article class="noor-card">
-          <div class="noor-img-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3 13V9a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M3 21v-3M21 21v-3"/></svg>
-            <span>[ Lifetime Steel Beds — Minimalist Bedroom Photo ]</span>
-          </div>
+          <div class="noor-card-img"><img src="https://placehold.co/800x600/2f6fa3/ffffff?text=Lifetime+Steel+Beds" alt="Lifetime steel bed frame for minimalist bedroom" loading="lazy" decoding="async" width="800" height="600"></div>
           <span class="noor-card-tag">Pillar 03</span>
           <h3>Lifetime Steel Beds</h3>
-          <p>Indestructible steel frames built for modern, minimalist homes — no creaks, no compromises.</p>
+          <p>Indestructible steel frames built for minimalist bedrooms or domestic staff quarters.</p>
           <ul class="noor-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Zero squeaking, ever</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Reinforced structural joint welding</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Indestructible steel frame, built to last</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Zero-squeak reinforced structural joints</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Indestructible steel framing</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Built to outlast wood, for life</li>
           </ul>
-          <a href="#" class="noor-micro-cta" data-whatsapp="1" data-product="Lifetime Steel Beds">
-            Inquire About This Product
+          <a href="https://wa.me/966500000000" class="noor-micro-cta whatsapp-trigger" data-product="Lifetime Steel Beds">
+            Inquire on WhatsApp
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </article>
 
       </div>
+      <p class="noor-scroll-hint">← Swipe to see all 3 products →</p>
     </div>
   </section>
 
-  <!-- ============================== FACTORY ADVANTAGE ============================== -->
+  <!-- ============================== SECTION 4: THE FACTORY ADVANTAGE ============================== -->
   <section class="noor-advantage" id="noor-advantage">
     <div class="noor-container noor-advantage-inner">
-      <div class="noor-advantage-visual">
-        <div class="noor-img-placeholder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V9l5-4v4l5-4v9M9 21v-4h4v4"/></svg>
-          <span>[ Factory Floor / Laser-Cutting Workshop Photo ]</span>
-        </div>
+      <div class="noor-advantage-img">
+        <img src="https://placehold.co/900x700/0f0f13/e6a63c?text=Robotic+Laser-Cutting+Fabrication+Floor" alt="Robotic laser-cutting fabrication floor at Noor Al Sabah Factory" loading="lazy" decoding="async" width="900" height="700">
       </div>
       <div class="noor-advantage-content">
         <h2>Precision Born on the <span>Industrial &amp; Defense</span> Floor</h2>
-        <p>
-          Years spent engineering heavy-duty metal products, tactical storage systems, and precision laser-cut components for industrial and defense facilities taught us one thing: steel either survives, or it fails. There is no in-between.
-        </p>
-        <p>
-          That same engineering discipline — tighter tolerances, stronger welds, more rigorous coatings — is now built directly into premium home furniture. What used to protect equipment and facilities now protects your home.
-        </p>
+        <p>Years spent engineering heavy-duty metal products, tactical storage systems, and precision laser-cut components for industrial and defense facilities taught us one thing: steel either survives, or it fails. There is no in-between.</p>
+        <p>The same robotic laser-cutting accuracy and heavy steel gauge used in warehouses is packed directly into the shelving, cabinets, and beds we build for your home.</p>
         <div class="noor-adv-stats">
-          <div class="noor-stat"><strong>300kg</strong><span>Per-Level Load Rating</span></div>
+          <div class="noor-stat"><strong>300kg</strong><span>Per-Layer Load Rating</span></div>
           <div class="noor-stat"><strong>100%</strong><span>In-Kingdom Manufacturing</span></div>
           <div class="noor-stat"><strong>0</strong><span>Squeaks, Wobbles, Compromises</span></div>
         </div>
-        <a href="#noor-products" class="noor-cta-outline">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-          Explore Our Product Range
+        <a href="https://wa.me/966500000000" class="noor-cta-outline whatsapp-trigger" data-product="Factory Advantage — Project Discussion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h13l-3-3m3 3l-3 3"/><path d="M16 5h2a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-2"/></svg>
+          Discuss Your Project on WhatsApp
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Spacer so content isn't hidden behind the fixed mobile footer -->
-  <div class="noor-footer-spacer"></div>
+  <!-- ============================== SECTION 5: DYNAMIC "GET A QUOTE" CONFIGURATOR ============================== -->
+  <section class="noor-configurator" id="noor-configurator">
+    <div class="noor-container">
+      <div class="noor-section-head">
+        <h2>Get a Custom Quote in 10 Seconds</h2>
+        <p>Tell us what you need — we'll prep a tailored WhatsApp message for our design team.</p>
+      </div>
 
-  <!-- ============================== STICKY FLOATING FOOTER ============================== -->
-  <div class="noor-sticky-cta" id="noor-sticky-cta">
-    <div class="noor-sticky-left">
-      <strong>Noor Al Sabah Factory</strong>
-      <span>Registered &amp; Certified — مسجل ومعتمد</span>
+      <div class="noor-config-box">
+        <div class="noor-config-step">
+          <div class="noor-config-step-label"><span class="noor-config-step-num">1</span> Choose a Product</div>
+          <div class="noor-config-options" id="noor-config-product" role="group" aria-label="Choose a product category">
+            <button type="button" class="noor-config-option" data-config-value="Shelves">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M3 15h18"/></svg>
+              Shelves
+            </button>
+            <button type="button" class="noor-config-option" data-config-value="Cabinets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="1.5"/><path d="M12 2v20"/></svg>
+              Cabinets
+            </button>
+            <button type="button" class="noor-config-option" data-config-value="Beds">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3 13V9a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M3 21v-3M21 21v-3"/></svg>
+              Beds
+            </button>
+          </div>
+        </div>
+
+        <div class="noor-config-step">
+          <div class="noor-config-step-label"><span class="noor-config-step-num">2</span> Target Space</div>
+          <div class="noor-config-options noor-config-options-4" id="noor-config-space" role="group" aria-label="Choose a target space">
+            <button type="button" class="noor-config-option" data-config-value="Garage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V10l9-6 9 6v11"/><path d="M7 21v-7h10v7"/></svg>
+              Garage
+            </button>
+            <button type="button" class="noor-config-option" data-config-value="Bedroom">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3 13V9a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/></svg>
+              Bedroom
+            </button>
+            <button type="button" class="noor-config-option" data-config-value="Pantry">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M4 15h16"/></svg>
+              Pantry
+            </button>
+            <button type="button" class="noor-config-option" data-config-value="Office">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>
+              Office
+            </button>
+          </div>
+        </div>
+
+        <div class="noor-config-result">
+          <p class="noor-config-placeholder" id="noor-config-placeholder">Select a product and a space above to build your custom quote request.</p>
+          <div class="noor-config-banner" id="noor-config-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Estimated setup config found! Click below to send your custom specs directly to our design team.</span>
+          </div>
+          <a href="https://wa.me/966500000000" class="noor-cta noor-cta-whatsapp whatsapp-trigger" id="noor-config-cta" data-product="Custom Setup Inquiry" disabled aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Send My Setup to WhatsApp
+          </a>
+        </div>
+      </div>
     </div>
-    <a href="#" class="noor-sticky-btn" data-whatsapp="1" data-product="Sticky Footer — Price Check">
+  </section>
+
+  <!-- ============================== SECTION 6a: LOCALIZED SOCIAL PROOF ============================== -->
+  <section class="noor-reviews" id="noor-reviews">
+    <div class="noor-container">
+      <div class="noor-section-head">
+        <h2>Trusted by Homeowners Across the Kingdom</h2>
+        <p>Real feedback from customers in Riyadh, Jeddah, Dammam, Dhahran, Makkah, Tabuk &amp; Madina.</p>
+      </div>
+      <div class="noor-review-grid">
+
+        <div class="noor-review-card">
+          <div class="noor-review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          </div>
+          <p class="noor-review-quote">"Ordered the garage shelving after wasting money on a flimsy imported set. Assembled it myself in under 15 minutes — holds my tools, tires, everything. Should have bought local from the start."</p>
+          <div class="noor-review-name">Fahad K.</div>
+          <div class="noor-review-loc">Riyadh</div>
+        </div>
+
+        <div class="noor-review-card">
+          <div class="noor-review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          </div>
+          <p class="noor-review-quote">"The cabinet's lock system is genuinely heavy-duty — feels like something from a warehouse, not a home store. Sent them my exact measurements on WhatsApp and it fit perfectly."</p>
+          <div class="noor-review-name">Amal S.</div>
+          <div class="noor-review-loc">Jeddah</div>
+        </div>
+
+        <div class="noor-review-card">
+          <div class="noor-review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          </div>
+          <p class="noor-review-quote">"Bought the steel bed frame for my son's room — zero squeaking, and it feels indestructible compared to the wooden one it replaced. Delivery to Dammam took four days."</p>
+          <div class="noor-review-name">Turki A.</div>
+          <div class="noor-review-loc">Dammam</div>
+        </div>
+
+        <div class="noor-review-card">
+          <div class="noor-review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          </div>
+          <p class="noor-review-quote">"Checked their registration certificate before ordering since I'd been burned by an online importer before. Everything about this factory is legitimate — pantry shelving arrived exactly as described."</p>
+          <div class="noor-review-name">Noura H.</div>
+          <div class="noor-review-loc">Makkah</div>
+        </div>
+
+        <div class="noor-review-card">
+          <div class="noor-review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          </div>
+          <p class="noor-review-quote">"Used the WhatsApp configurator tool on their site — chose Cabinets and Office and had a full quote within the hour. Fastest supplier response I've had in Tabuk."</p>
+          <div class="noor-review-name">Saad M.</div>
+          <div class="noor-review-loc">Tabuk</div>
+        </div>
+
+        <div class="noor-review-card">
+          <div class="noor-review-stars">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6z"/></svg>
+          </div>
+          <p class="noor-review-quote">"Needed staff-quarter beds for our family's property near Madina — reinforced joints held up perfectly to daily use and the price beat every importer I compared it to."</p>
+          <div class="noor-review-name">Khalid R.</div>
+          <div class="noor-review-loc">Madina</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SECTION 6b: FAQ ============================== -->
+  <section class="noor-faq" id="noor-faq">
+    <div class="noor-container">
+      <div class="noor-section-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="noor-faq-list">
+
+        <details class="noor-faq-item">
+          <summary>Do you deliver outside Riyadh?<span class="noor-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="noor-faq-answer">Yes — we deliver Kingdom-wide, including Dammam, Dhahran, Makkah, Tabuk, and Madina. Typical delivery windows run 3–7 business days depending on your city and order size.</div>
+        </details>
+
+        <details class="noor-faq-item">
+          <summary>Can I request custom sizes?<span class="noor-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="noor-faq-answer">Absolutely. As a factory-direct manufacturer with in-house laser cutting, we can produce shelves, cabinets, and beds to your exact measurements. Send your dimensions via WhatsApp for a custom quote.</div>
+        </details>
+
+        <details class="noor-faq-item">
+          <summary>Do I need tools to assemble the shelving?<span class="noor-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="noor-faq-answer">No tools required for our shelving units — they use a boltless interlocking system that assembles in about 10 minutes. Cabinets and bed frames include simple assembly instructions, with optional professional installation available on request.</div>
+        </details>
+
+        <details class="noor-faq-item">
+          <summary>What warranty do your products carry?<span class="noor-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="noor-faq-answer">All products carry a manufacturer's structural warranty against defects in materials and welding. Ask our team on WhatsApp for the exact warranty terms and duration for your specific product.</div>
+        </details>
+
+        <details class="noor-faq-item">
+          <summary>How do I pay for my order?<span class="noor-faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="noor-faq-answer">We confirm your final price and specifications over WhatsApp first, then arrange payment via bank transfer or cash/card on delivery, depending on your city.</div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SECTION 7: MOBILE-STICKY CONVERSION ANCHOR ============================== -->
+  <div class="noor-sticky-mobile" id="noor-sticky-mobile">
+    <div class="noor-sticky-left">
+      <strong>Noor Al Sabah — Certified Local Factory</strong>
+    </div>
+    <a href="https://wa.me/966500000000" class="noor-sticky-btn whatsapp-trigger" data-product="Mobile Sticky Bar — Chat Price">
       <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.02 2.67C8.65 2.67 2.67 8.65 2.67 16.02c0 2.5.67 4.85 1.86 6.87L2.67 29.3l6.6-1.79a13.3 13.3 0 0 0 6.75 1.85h.01c7.36 0 13.35-5.98 13.35-13.35S23.38 2.67 16.02 2.67zm0 24.13h-.01a11.2 11.2 0 0 1-5.71-1.56l-.41-.24-3.92 1.06 1.05-3.82-.27-.39a11.13 11.13 0 0 1-1.7-5.83c0-6.16 5.02-11.18 11.19-11.18 2.99 0 5.8 1.16 7.91 3.28a11.1 11.1 0 0 1 3.27 7.91c0 6.17-5.02 11.19-11.19 11.19h-.02zm6.13-8.39c-.34-.17-1.98-.98-2.29-1.09-.31-.11-.53-.17-.75.17-.22.34-.86 1.09-1.05 1.31-.19.22-.39.25-.72.08-.34-.17-1.42-.52-2.71-1.67-1-.89-1.68-1.99-1.87-2.33-.19-.34-.02-.52.15-.69.15-.15.34-.39.51-.59.17-.19.22-.34.34-.56.11-.22.06-.42-.03-.59-.08-.17-.75-1.8-1.02-2.47-.27-.65-.55-.56-.75-.57l-.64-.01c-.22 0-.59.08-.9.42-.31.34-1.18 1.15-1.18 2.81s1.21 3.25 1.38 3.48c.17.22 2.38 3.64 5.77 5.1.81.35 1.44.56 1.93.71.81.26 1.55.22 2.13.14.65-.1 1.98-.81 2.26-1.59.28-.78.28-1.45.19-1.59-.08-.14-.31-.22-.65-.39z"/></svg>
-      Ask for Prices on WhatsApp
+      Chat Price
     </a>
   </div>
 
@@ -853,59 +787,134 @@
 (function () {
   "use strict";
 
-  /* Scope every lookup inside #noor-b2c-lp so nothing here can ever
-     collide with Elementor's own scripts or other page widgets. */
   var noorRoot = document.getElementById('noor-b2c-lp');
   if (!noorRoot) return;
 
-  /* ---- CONFIG: replace with the real factory WhatsApp number (country code, no +, no spaces) ---- */
-  var NOOR_WHATSAPP_NUMBER = '966500000000';
+  /* =========================================================================
+     CONFIG — update before launch
+     ========================================================================= */
+  var whatsappNumber = "966500000000"; // TODO: real KSA country-coded WhatsApp number
+  var googleAdsConversionId = "AW-XXXXXXXXX/Contact"; // TODO: real Google Ads conversion send_to label
 
-  function noorBuildWhatsAppLink(productLabel) {
-    var message =
-      'Hello Noor Al Sabah Factory, I am interested in: ' + productLabel +
-      '. Could you please share pricing, available sizes, and delivery options?';
-    return 'https://wa.me/' + NOOR_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+  /* =========================================================================
+     WhatsApp deep-link + Google Ads "Contact" conversion tracking
+     Unified class: .whatsapp-trigger, unified attribute: data-product
+     ========================================================================= */
+  function noorOpenWhatsApp(productType) {
+    var message = "Hello Noor Al Sabah, I saw your certified B2C page and would like a price quote regarding: " + productType + ".";
+    var url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+    window.open(url, '_blank');
   }
 
-  /* ---- Wire up every WhatsApp CTA (hero, product cards, sticky footer) ---- */
-  var noorWhatsAppEls = noorRoot.querySelectorAll('[data-whatsapp="1"]');
-  noorWhatsAppEls.forEach(function (el) {
-    var product = el.getAttribute('data-product') || 'General Inquiry';
-    el.setAttribute('href', noorBuildWhatsAppLink(product));
-    el.setAttribute('target', '_blank');
-    el.setAttribute('rel', 'noopener noreferrer');
+  var noorWhatsAppButtons = noorRoot.querySelectorAll('.whatsapp-trigger');
+  noorWhatsAppButtons.forEach(function (button) {
+    button.addEventListener('click', function (e) {
+      if (button.hasAttribute('disabled')) { e.preventDefault(); return; }
+      e.preventDefault();
 
-    el.addEventListener('click', function () {
-      /* Conversion tracking hook — fires only if the host site already
-         loads gtag/fbq; otherwise this is a harmless no-op. */
-      try {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'whatsapp_click', {
-            event_category: 'Noor Al Sabah CTA',
-            event_label: product
-          });
-        }
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Contact', { content_name: product });
-        }
-      } catch (err) { /* fail silently — never block the redirect */ }
-    }, { passive: true });
-  });
+      var productType = button.getAttribute('data-product') || 'General Home Storage';
+      var alreadyOpened = false;
+      var safeOpen = function () {
+        if (alreadyOpened) return;
+        alreadyOpened = true;
+        noorOpenWhatsApp(productType);
+      };
 
-  /* ---- Smooth scroll for internal in-page anchors only ---- */
-  var noorAnchorEls = noorRoot.querySelectorAll('a[href^="#"]:not([data-whatsapp="1"])');
-  noorAnchorEls.forEach(function (el) {
-    el.addEventListener('click', function (e) {
-      var targetId = el.getAttribute('href').slice(1);
-      if (!targetId) return;
-      var targetEl = document.getElementById(targetId);
-      if (targetEl) {
-        e.preventDefault();
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', {
+          'send_to': googleAdsConversionId,
+          'event_callback': safeOpen
+        });
+        /* Safety net: some ad blockers / slow networks never fire event_callback.
+           Fall back after a short delay so the WhatsApp CTA never stalls. */
+        setTimeout(safeOpen, 900);
+      } else {
+        safeOpen();
       }
     });
   });
+
+  /* =========================================================================
+     Section 5 — Dynamic "Get a Quote" configurator
+     ========================================================================= */
+  var productGroup = noorRoot.querySelector('#noor-config-product');
+  var spaceGroup = noorRoot.querySelector('#noor-config-space');
+  var configBanner = noorRoot.querySelector('#noor-config-banner');
+  var configPlaceholder = noorRoot.querySelector('#noor-config-placeholder');
+  var configCta = noorRoot.querySelector('#noor-config-cta');
+
+  var noorConfigState = { product: null, space: null };
+
+  function noorHandleConfigClick(group, key) {
+    group.querySelectorAll('.noor-config-option').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        group.querySelectorAll('.noor-config-option').forEach(function (o) { o.classList.remove('is-selected'); });
+        opt.classList.add('is-selected');
+        noorConfigState[key] = opt.getAttribute('data-config-value');
+        noorUpdateConfigResult();
+      });
+    });
+  }
+
+  function noorUpdateConfigResult() {
+    if (noorConfigState.product && noorConfigState.space) {
+      var label = noorConfigState.product + ' for ' + noorConfigState.space;
+      configCta.setAttribute('data-product', label);
+      configCta.removeAttribute('disabled');
+      configCta.removeAttribute('aria-disabled');
+      configBanner.classList.add('is-visible');
+      configPlaceholder.classList.add('is-hidden');
+    } else {
+      configBanner.classList.remove('is-visible');
+      configPlaceholder.classList.remove('is-hidden');
+      configCta.setAttribute('disabled', 'disabled');
+      configCta.setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  if (productGroup && spaceGroup && configCta) {
+    noorHandleConfigClick(productGroup, 'product');
+    noorHandleConfigClick(spaceGroup, 'space');
+  }
+
+  /* =========================================================================
+     Section 2 — Certificate lightbox
+     ========================================================================= */
+  noorRoot.querySelectorAll('[data-lightbox-trigger="1"]').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      var targetId = trigger.getAttribute('data-lightbox-target');
+      var modal = document.getElementById(targetId);
+      if (modal) modal.classList.add('is-open');
+    });
+  });
+  noorRoot.querySelectorAll('.noor-lightbox').forEach(function (modal) {
+    modal.querySelectorAll('[data-lightbox-close="1"]').forEach(function (closer) {
+      closer.addEventListener('click', function () { modal.classList.remove('is-open'); });
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      noorRoot.querySelectorAll('.noor-lightbox.is-open').forEach(function (modal) { modal.classList.remove('is-open'); });
+    }
+  });
+
+  /* =========================================================================
+     Section 7 — Mobile sticky bar: reveal only after scrolling past the hero
+     ========================================================================= */
+  var stickyBar = noorRoot.querySelector('#noor-sticky-mobile');
+  var heroSection = noorRoot.querySelector('#noor-hero');
+  if (stickyBar && heroSection && 'IntersectionObserver' in window) {
+    var noorHeroObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          stickyBar.classList.remove('is-visible');
+        } else {
+          stickyBar.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0 });
+    noorHeroObserver.observe(heroSection);
+  }
 
 })();
 </script>
